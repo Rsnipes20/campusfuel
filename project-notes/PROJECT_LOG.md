@@ -1,5 +1,7 @@
 # CampusFuel project log
 
+Student / driver: Ryder Campbell
+
 Startup name: CampusFuel (working name)
 Live site: https://rsnipes20.github.io/campusfuel/
 Repository: https://github.com/Rsnipes20/campusfuel
@@ -17,31 +19,19 @@ Repository: https://github.com/Rsnipes20/campusfuel
 - Commit status: no student GitHub commits made. Do not present this session as several sessions or fabricate commit history.
 - Business case: a worksheet was prepared. The student's final reasoning and writing are still needed.
 
-## Future sessions — fill in as they happen
-
-Record date, actual work, tool used, important prompt text, what failed, how it was fixed, checks and actual commit message. Add real GitHub links once available.
-
 ## What a real version would need
 
 | Feature | Why needed | Relative effort/cost assumption |
 | --- | --- | --- |
 | Verified food database | Demo entries are fictional and cannot support real dietary decisions | Medium to high: licensing, review and updates |
-| Secure accounts | Sync records across devices without exposing them | Medium: managed authentication plus testing |
-| Database and backups | Durable histories beyond one browser | Medium: hosting, migrations and restore checks |
+| Secure accounts | Sync records across devices without exposing them | Medium: hosted authentication service (SaaS), access rules and security testing |
+| Application hosting, database and backups | Durable histories beyond one browser and shared access across devices | Medium: managed application/database platform (PaaS), migrations and tested restores; IaaS would add server management work |
 | Privacy controls | Consent, export, deletion and limited retention | Medium to high: design, implementation and review |
-| Support and monitoring | Find failures and help users | Ongoing staffing and service costs |
-| Payment provider | Only if premium features are sold | Medium setup plus ongoing transaction fees |
-| Qualified nutrition review | Avoid misleading goals and advice | Ongoing specialist cost |
+| Support and monitoring | Find failures and help users | Ongoing staff plus helpdesk software (SaaS); monitor outages and spending |
+| Payment provider | Only if premium features are sold | Medium: hosted billing service (SaaS), integration and ongoing fees |
+| Qualified nutrition review and corrections | Review serving sizes and correct errors; moderate shared recipes only if introduced later | Ongoing specialist and moderation staff cost |
 
 These are relative estimates, not vendor quotes. No paid features or cloud services were configured.
-
-## Personal reflection — student to complete
-
-1. What surprised you when YOU tried the tracker?
-2. Describe a change you requested, tested and understood.
-3. What could a rival copy quickly? What would take more work?
-4. What does this suggest about AI, software cost and competitive advantage?
-5. What limitations remain, and what would you test with real potential users?
 
 ## Session — November 5, 2026 — repository setup and deployment preparation
 
@@ -74,3 +64,36 @@ These are relative estimates, not vendor quotes. No paid features or cloud servi
 - Versioned both data and application script links to avoid reusing an older catalogue or application script after publishing.
 - Assistant checks passed: JavaScript syntax and all 44 food records validated; Vegetables plus “broccoli” returned one matching food; two servings added 70 kcal (950 to 1,020); the entry persisted after reload; the favourites filter included the saved food; an incompatible category/search showed an empty state; clearing filters restored all 44 foods. Test additions were removed afterwards.
 - Published feature commit: edb367e5d3f06206a798d49fbf5173ab7937deeb. GitHub Pages deployment succeeded. Desktop category display reviewed; no phone check or student-performed test is claimed.
+
+
+## Session — November 12, 2026 — rubric review and reliability fixes
+
+- Operator: ChatGPT, at Ryder's request. Key prompt: “i want you to revise and go over it, make any updates necessary”.
+- Reviewed the newly supplied writing guide, rubric and project slides against the current repository at b1f7445. The repository is newer than the original ZIP.
+- Corrected the README's outdated 16-food description to 44 foods across nine categories. Restored the business-case section titles, added the recorded pricing decision and a truthful worksheet AI-use line, and clarified the need for competitor time estimates and a cross-reference to this operations table.
+- Added the missing running breakages table and restored the instructor's three reflection questions. Earlier session records are preserved; no extra work sessions, interviews or student tests have been invented.
+- Code review found that a failed local save showed a short warning immediately overwritten by the normal action message. A persistent storage warning now remains visible, and malformed saved favourites or JSON fall back to the sample week with an explanation.
+- Increased small add/favourite/remove controls to 44 pixels and added wrapping for very narrow screens. These are CSS improvements, not a claim of completed physical-phone testing.
+- Checks: JavaScript syntax passed. Twenty-one automated DOM checks covered food/category counts, totals and rounding, reload, invalid servings, favourites, filters, navigation, simulation, CSV values, reset/cancel and storage failures. The CSV fixture was corrected to match the fictional Banana record's 26 g of carbs per serving (39 g at 1.5 servings); no nutrition-data change was needed.
+- Test environment limitation: local Chromium could not launch, so automated DOM tests do not prove visual layout or native downloads. Test dependencies were kept outside this repository; the submitted website still has no libraries, package files or build tools.
+- Commit message for this work: “Review rubric requirements and improve demo storage reliability”. The resulting repository commit records the actual timestamp.
+- Still needed: the student's business-case reasoning and wording, a 300–500-word personal reflection, and hands-on phone/laptop checks.
+
+## Things that broke (running list)
+
+| Date | What went wrong | What we tried | What finally fixed it |
+| --- | --- | --- | --- |
+| Nov 5 | Independent rounding could make remaining calories differ by one | Compared fractional-serving totals | Calculate remaining from the rounded consumed total |
+| Nov 5–6 | Saving a favourite left the Progress count stale | Updated the favourite handler; live page initially loaded older code | Refresh Progress on favourite changes and version the script URL |
+| Nov 12 | Normal action messages overwrote failed-save warnings | Inspected save and announce call order; reproduced with blocked storage in DOM test | Persistent warning separate from temporary action status |
+| Nov 12 | Invalid favourite IDs could be accepted from saved storage | Loaded malformed saved state in DOM test | Validate favourite IDs and uniqueness, with visible fallback notice |
+
+## Reflection (fill in at the end)
+
+Write about 300–500 words total in your own words after using the tracker. These are the original template questions, not completed reflection answers.
+
+1. What surprised you most about building software with AI?
+2. Which parts were easy, and which were hard? Why do you think that is?
+3. If a competitor had the same AI tool, how long would it take them to copy your site?
+
+Use a real example from the log and distinguish what you personally did from what the assistant did. Connect your experience to the business case: copying the interface versus developing reliable data or trust. Do not claim the assistant's checks were your own tests.

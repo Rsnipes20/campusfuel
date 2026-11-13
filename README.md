@@ -20,7 +20,7 @@ To edit in the browser, open this repository, choose Code → Codespaces, and op
 
 ## Included behaviour
 
-Search 16 fictional foods; choose meal and servings; add/remove entries; edit the illustrative daily goal; save favourites; switch between seven demo days; review totals; export CSV; reset the sample week; explore an explicitly hypothetical switching-cost illustration.
+Search 44 fictional foods across nine categories; choose meal and servings; add/remove entries; edit the illustrative daily goal; save favourites; switch between seven demo days; review totals; export CSV; reset the sample week; explore an explicitly hypothetical switching-cost illustration.
 
 Local browser storage is device-specific. There are no real accounts, food recommendations, payments or server connections. Reset clears this app's demo edits only. CSV export demonstrates data portability.
 
@@ -28,9 +28,13 @@ Local browser storage is device-specific. There are no real accounts, food recom
 
 - Write BUSINESS_CASE.md in your own words using the worksheet. About 1,500 words; maximum graded length 1,800.
 - Complete your personal reflection and keep the log honest over real work sessions.
-- Check the professor's slides for VRIN terminology: the template's “well-organized” phrasing differs from the standard non-substitutable criterion.
+- Use valuable, rare, hard to imitate and non-substitutable for VRIN, as clarified in the writing guide.
 - Confirm phone layout, all controls, empty search, invalid servings, reload, and CSV export on your own device.
 - Keep the student-prototype footer and fictional data labels.
 - Submit the live GitHub Pages URL and repository URL by November 27 at 11:59 pm, according to the rubric.
 
 The business-case worksheet and unfinished reflection are not a completed academic submission.
+
+## Review against the November writing guide
+
+See project-notes/REVIEW.md for the remaining writing tasks and checks. The business case and reflection still require the student's own reasoning and words. Both graded documents must be committed in project-notes; Moodle receives only the live-site and repository links.
