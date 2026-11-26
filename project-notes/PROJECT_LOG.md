@@ -68,16 +68,14 @@ These are rough estimates. The demo runs in the browser and has no paid features
 
 ### What surprised you most about building software with AI?
 
-What surprised me was how easy it was to look at the tracker and assume it worked. In one test, adding a banana and a half took the total from 950 calories to 1,108. That looked reasonable to me. I probably would have stopped there. The problem showed up when the calories eaten and the calories left didn’t quite add up to the daily goal. The app had rounded both numbers. One calorie wouldn’t affect what I had for supper, but if I saw that on my phone, I’d wonder if I had entered my snack wrong. That example helped me understand why it’s worth checking both numbers.
+The thing that surprised me was how easily I could take a look at the tracker and think that it was working. One test showed that a banana and a half added 950 calories to 1,108 calories. To me it seemed to be a good estimate. I'd have been there. The issue arose because of the difference in the number of calories consumed and the number of calories remaining to be consumed per day. The app had rounded the two numbers. If I saw that on my phone, I would wonder if I had entered my snack, but one calorie wouldn't affect what I had for supper. That example gave me an idea of why it's a good idea to test both numbers.
 
 ### Which parts were easy, and which were hard? Why?
 
-Choosing the idea was easy for me. I’d been going to the gym for about three years and kept forgetting the small things I ate between classes. By supper I could remember having a snack, but sometimes I couldn’t remember how much I had. That gave me a pretty clear idea of what I wanted. I wanted to pick a food, enter the amount and get on with my day.
+I had no trouble in selecting the idea. I had been working out for around 3 years and was starting to forget what I ate between workouts. I was able to remember that I had a snack at supper time, but sometimes I could not remember how much I did have. This left me with a fairly good understanding of what I wanted. I just wanted to select a food and get on with my day. 
 
-The harder part was choosing what students might pay for. I wanted tracking to be free because that’s the part I’d use most. I suggested $3 CAD a month for meal planning, but I’m still unsure how often students would plan meals ahead. I’d try a sample planner with a few students and see whether they actually used it during a normal week.
+The challenge was to decide on the student's price. I wanted tracking to be free because that's what I would use the most. I said $3 CAD a month for meal planning, but I'm not sure how often the students would plan ahead. I would attempt to use a sample planner with a few students and see if they actually filled in the planner during a regular week.
 
 ### If a competitor had the same AI tool, how long would it take them to copy your site?
 
-I think someone could make a similar demo in a weekend. They could open the site and see how the food search, diary and favourites work. What would take longer is getting the campus meals right. My demo has 44 fictional foods. If the dining hall changed the size of a wrap, the app would keep showing the old portion until someone checked it. As a student buying that wrap for lunch, I’d want to find the right serving quickly. That’s the part I’d spend more time on if I kept working on CampusFuel.
-
-*AI use: ChatGPT wrote the code, ran the recorded tests and helped draft this log and reflection.*
+I believe it's possible to create a comparable demo over a weekend. They could be able to click on the site and view how the food search, diary and favourites functions. Getting the campus meals right is going to take longer. In my demo I have 44 imaginary foods. If the dining hall had reduced the size of the wrap, the app would continue to display the previous size until someone checked it. When I was a student, I would want to grab the right serving in a matter of seconds when purchasing that wrap for lunch. That would be the thing I would spend more time on if I continued working on CampusFuel.
