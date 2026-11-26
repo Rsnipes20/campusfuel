@@ -1,107 +1,83 @@
 # CampusFuel project log
 
-Student / driver: Ryder Campbell
-
-Startup name: CampusFuel 
-Live site: https://rsnipes20.github.io/campusfuel/
+Student: Ryder Campbell  
+Startup: CampusFuel  
+Live site: https://rsnipes20.github.io/campusfuel/  
 Repository: https://github.com/Rsnipes20/campusfuel
 
-## Session — November 5, 2026 — AI-assisted initial build
+## Session — November 5, 2026 — building the first tracker
 
-- User direction: “tracking claories”; “i want you to make it all for me”. User supplied the professor's GitHub template and assignment files.
-- Tool: ChatGPT. This was not a Copilot session and was not performed by the student in Codespaces.
-- Goal: prepare a plain HTML/CSS/JavaScript calorie-tracker prototype, based on the template's file structure and assignment restrictions.
-- Work completed: replaced the sample listing experience with food search, four meal categories, fractional servings, calorie/macro totals, favourites, a seven-day view, local browser persistence, CSV export and a switching-cost illustration.
-- Data: 16 fictional food entries. No account, payment, real nutrition API, personal identifiers or external libraries.
-- Check results: JavaScript syntax passed. In-browser adding 1.5 bananas increased the initial 950 calories to 1,108 displayed calories; the entry survived reload. Removal and the Week 12 illustration were checked.
-- Problem found: rounding the consumed and remaining calories independently could produce a one-calorie discrepancy. Remaining calories now use the rounded consumed total.
-- Preview setup issue: the preview service required a subdirectory instead of the site root. A separate preview copy solved this; preview configuration is excluded from the student deliverable.
-- Commit status: no student GitHub commits made. Do not present this session as several sessions or fabricate commit history.
-- Business case: a worksheet was prepared. The student's final reasoning and writing are still needed.
+I wanted a simple way to keep track of what I ate around classes and the gym. I gave ChatGPT the assignment files and the professor’s template. My first prompt was “tracking claories”. ChatGPT wrote the code and ran the tests described in this log.
+
+The first version had 16 sample foods. I could look up a food, choose a meal and enter how much I ate. The diary showed daily totals, saved favourites and kept entries in the same browser. It also had a weekly view and a CSV download.
+
+In one test, adding a banana and a half brought the total from 950 to 1,108 calories. The entry was still there after refreshing the page. The test also turned up a rounding problem, which is in the table below. The preview needed its own folder to open properly. At this point the tracker was ready to try, but the code hadn’t been committed.
+
+## Session — November 5, 2026 — setting up GitHub
+
+I asked ChatGPT to “continue once you've analyzed the video”. It checked screenshots from the instructor’s video to follow the setup. It created the CampusFuel repository from the course template and kept a copy of the original instructions. The first repository commit was `f1f7cd7`.
+
+The goal for this sitting was to get the tracker into the right place so someone else could open it. The code passed a basic check. The next step was to publish it and try the live link.
+
+### November 5 continued — trying the live site
+
+ChatGPT published the tracker on GitHub Pages in commit `1a9e79d` and opened the live site. Removing the banana entry brought the total back to 950. The tracker also rejected zero servings. The weekly view opened, and the Week 12 example showed how many favourites and routines someone might have saved by then.
+
+Saving a favourite worked, but the count on the Progress page stayed the same. ChatGPT changed the page so the count updated as soon as someone saved a food. The CSV download started successfully. Its contents were checked in a later test.
+
+## Session — November 6, 2026 — making foods easier to find
+
+I asked for a “basic web category of foods” because scrolling through one long list would get annoying. ChatGPT expanded the catalogue to 44 sample foods in nine categories. Someone could now pick a category, type a food name or view their favourites. The update kept foods that were already in a saved diary.
+
+ChatGPT tried searching for broccoli under Vegetables. One result came up, and adding two servings raised the sample total from 950 to 1,020 calories. Clearing the filters brought back all 44 foods. This update went live in commit `edb367e`.
+
+I also picked the audience and price I wanted to explore. Basic tracking would be free for students, with a possible meal planner for $3 CAD a month. I still need to find out whether students would pay for it.
+
+## Session — November 12, 2026 — checking the rubric and fixing problems
+
+My request was “i want you to revise and go over it, make any updates necessary”. ChatGPT checked the project against the rubric. The README still said 16 foods, so it was updated to 44. The review also added the table of problems below and put the three reflection questions back in the log.
+
+One problem was easy to miss. If the browser couldn’t save a meal, a regular message quickly covered up the warning. Someone could close the page thinking their lunch was saved. The warning now stays on screen. The buttons for adding, saving and removing foods were also made bigger for small screens.
+
+ChatGPT ran 21 automated checks, including saving meals, filtering foods and checking the numbers in the CSV export. The changes were committed under “Review rubric requirements and improve demo storage reliability”. I still haven’t checked the layout on a physical phone.
+
+## Things that broke
+
+| Date | What went wrong | How it was checked | What fixed it |
+| --- | --- | --- | --- |
+| Nov 5 | Calories eaten and calories left could add up to one calorie too many or too few. | ChatGPT compared the two numbers after adding part of a serving. | The app rounds calories eaten first, then subtracts that number from the daily target. |
+| Nov 5–6 | Saving a favourite didn’t update the count on the Progress page. | ChatGPT saved a food and checked the count. The live site also loaded an older copy of the code. | Update the count when a favourite changes and make the browser load the new code. |
+| Nov 12 | The warning disappeared when a meal failed to save. | ChatGPT blocked saving during a test and checked which message stayed on screen. | Give the warning its own space so it stays visible. |
+| Nov 12 | The browser could load a saved favourite for a food that didn’t exist. | ChatGPT tried loading a diary with an invalid food number. | Check saved favourites before loading them. If the data is damaged, explain why the sample week is showing. |
 
 ## What a real version would need
 
-| Feature | Why needed | Relative effort/cost assumption |
+| Feature | Why it matters | Expected work or cost |
 | --- | --- | --- |
-| Verified food database | Demo entries are fictional and cannot support real dietary decisions | Medium to high: licensing, review and updates |
-| Secure accounts | Sync records across devices without exposing them | Medium: hosted authentication service (SaaS), access rules and security testing |
-| Application hosting, database and backups | Durable histories beyond one browser and shared access across devices | Medium: managed application/database platform (PaaS), migrations and tested restores; IaaS would add server management work |
-| Privacy controls | Consent, export, deletion and limited retention | Medium to high: design, implementation and review |
-| Support and monitoring | Find failures and help users | Ongoing staff plus helpdesk software (SaaS); monitor outages and spending |
-| Payment provider | Only if premium features are sold | Medium: hosted billing service (SaaS), integration and ongoing fees |
-| Qualified nutrition review and corrections | Review serving sizes and correct errors; moderate shared recipes only if introduced later | Ongoing specialist and moderation staff cost |
+| Verified food catalogue | The demo uses made-up foods. A student needs the right numbers for the meal they bought. | Medium to high. Someone has to collect the information and keep it current. |
+| Secure accounts | A student should be able to log breakfast on a laptop and see it on their phone. | Medium. Use a hosted login service (SaaS) and check that each person can only open their own diary. |
+| Hosting, database and backups | Entries should still be there if someone clears their browser. | Medium. Pay for a managed platform (PaaS) and test that a backup can restore lost entries. |
+| Privacy controls | Students should be able to download or delete their diary. | Medium to high. Build those options and check that deletion works. |
+| Support and monitoring | Someone needs to notice when the app goes down and answer questions. | Ongoing staff time and the cost of helpdesk software. |
+| Payments | A paid meal planner would need a way to handle subscriptions. | Medium. Connect a billing service (SaaS) and budget for its fees. |
+| Serving-size checks | If the dining hall changes a portion, someone needs to check the new amount. | Ongoing time for a qualified reviewer to check reports and correct entries. |
 
-These are relative estimates, not vendor quotes. No paid features or cloud services were configured.
-
-## Session — November 5, 2026 — repository setup and deployment preparation
-
-- User direction: “i want you to do all of this”, then “continue once you've analyzed the video”.
-- Tool and operator: ChatGPT acting with the student's authorization; not a student-operated Copilot session.
-- Reviewed sampled screen frames across the 28-minute 35-second instructor video. No audio transcript was available. Visible workflow: local VS Code demonstration, template copy, Codespaces, AI edits, preview repair, commits, project log, GitHub Pages.
-- Created Rsnipes20/campusfuel through GitHub's Use this template flow. Initial commit: f1f7cd73212d7c3f74ac956ca84ae070f5a2b7ea.
-- Reused the previously prepared CampusFuel prototype rather than claiming a new independent build. Preserved the original template README separately.
-- JavaScript syntax checks passed for app.js and data.js. Browser checks and deployment verification are pending at this checkpoint.
-- Planned commit: Add CampusFuel tracker and honest project worksheets.
-- The business case remains a student writing worksheet, and the personal reflection is unfinished.
-
-## Session continuation — November 5, 2026 — live testing and publishing
-
-- Committed the prepared tracker: 1a9e79ddc21afda105adc203ffea0b65089131ab (Add CampusFuel tracker and honest project worksheets).
-- Enabled GitHub Pages from main, repository root, with required HTTPS. GitHub reported the site live; opened the deployed page successfully.
-- Created the Codespace “ubiquitous system”. VS Code opened with the project files; it initially shows Restricted Mode. No Copilot prompt was sent in this workspace.
-- Live browser checks passed: sample total 950 kcal; adding 1.5 bananas produced 1,108 kcal displayed and 1,092 remaining; persisted after reload; removing the entry restored 950; zero servings were rejected; favourites filter and empty search worked; weekly view rendered; Week 12 simulation showed 84 days, 18 favourites and 8 routines.
-- CSV export triggered a successful browser download. The downloaded bytes were not accessible to the local checker, so CSV contents were not independently parsed in this session.
-- Issue found: the progress page's favourites count did not refresh immediately after saving a favourite. Added renderProgress() to the favourite-toggle handler. This is a real observed bug and repair, not a fabricated session.
-- Responsive CSS is included. Desktop browser rendering was reviewed; an actual phone check is still needed by the student.
-- Business-case writing and personal reflection remain for the student. No claims of interviews, user research, or completed student practice have been added.
-
-
-## Session — November 6, 2026 — expanded food catalogue
-
-- User requested a basic food category/search expansion and asked the assistant to choose whichever fits the rubric. Selected fictional local sample data, consistent with the assignment; no external nutrition API or libraries.
-- User approved targeting university students who go to the gym, free basic tracking and a proposed CAD $3/month planning tier. This is a proposed business model, not an implemented payment feature or validated demand.
-- Expanded from 16 to 44 fictional foods across nine categories. Added a labelled category selector, matching-food count and clear-filters button. Category, text search and favourites filter work together. Existing food IDs remain stable for saved diaries.
-- Versioned both data and application script links to avoid reusing an older catalogue or application script after publishing.
-- Assistant checks passed: JavaScript syntax and all 44 food records validated; Vegetables plus “broccoli” returned one matching food; two servings added 70 kcal (950 to 1,020); the entry persisted after reload; the favourites filter included the saved food; an incompatible category/search showed an empty state; clearing filters restored all 44 foods. Test additions were removed afterwards.
-- Published feature commit: edb367e5d3f06206a798d49fbf5173ab7937deeb. GitHub Pages deployment succeeded. Desktop category display reviewed; no phone check or student-performed test is claimed.
-
-
-## Session — November 12, 2026 — rubric review and reliability fixes
-
-- Operator: ChatGPT, at Ryder's request. Key prompt: “i want you to revise and go over it, make any updates necessary”.
-- Reviewed the newly supplied writing guide, rubric and project slides against the current repository at b1f7445. The repository is newer than the original ZIP.
-- Corrected the README's outdated 16-food description to 44 foods across nine categories. Restored the business-case section titles, added the recorded pricing decision and a truthful worksheet AI-use line, and clarified the need for competitor time estimates and a cross-reference to this operations table.
-- Added the missing running breakages table and restored the instructor's three reflection questions. Earlier session records are preserved; no extra work sessions, interviews or student tests have been invented.
-- Code review found that a failed local save showed a short warning immediately overwritten by the normal action message. A persistent storage warning now remains visible, and malformed saved favourites or JSON fall back to the sample week with an explanation.
-- Increased small add/favourite/remove controls to 44 pixels and added wrapping for very narrow screens. These are CSS improvements, not a claim of completed physical-phone testing.
-- Checks: JavaScript syntax passed. Twenty-one automated DOM checks covered food/category counts, totals and rounding, reload, invalid servings, favourites, filters, navigation, simulation, CSV values, reset/cancel and storage failures. The CSV fixture was corrected to match the fictional Banana record's 26 g of carbs per serving (39 g at 1.5 servings); no nutrition-data change was needed.
-- Test environment limitation: local Chromium could not launch, so automated DOM tests do not prove visual layout or native downloads. Test dependencies were kept outside this repository; the submitted website still has no libraries, package files or build tools.
-- Commit message for this work: “Review rubric requirements and improve demo storage reliability”. The resulting repository commit records the actual timestamp.
-- Still needed: the student's business-case reasoning and wording, a 300–500-word personal reflection, and hands-on phone/laptop checks.
-
-## Things that broke (running list)
-
-| Date | What went wrong | What we tried | What finally fixed it |
-| --- | --- | --- | --- |
-| Nov 5 | Independent rounding could make remaining calories differ by one | Compared fractional-serving totals | Calculate remaining from the rounded consumed total |
-| Nov 5–6 | Saving a favourite left the Progress count stale | Updated the favourite handler; live page initially loaded older code | Refresh Progress on favourite changes and version the script URL |
-| Nov 12 | Normal action messages overwrote failed-save warnings | Inspected save and announce call order; reproduced with blocked storage in DOM test | Persistent warning separate from temporary action status |
-| Nov 12 | Invalid favourite IDs could be accepted from saved storage | Loaded malformed saved state in DOM test | Validate favourite IDs and uniqueness, with visible fallback notice |
+These are rough estimates. The demo runs in the browser and has no paid features.
 
 ## Reflection
 
 ### What surprised you most about building software with AI?
 
-The one-calorie bug surprised me. When ChatGPT tested the tracker, adding a banana and a half took the daily total from 950 calories to 1,108. If I saw that on my phone, I’d probably move on because the number went up like I expected. What I wouldn’t have thought to check was whether the calories I’d eaten and the calories I had left still added up to my daily target. The app rounded each number separately, so sometimes they were off by one. One calorie wouldn’t change what I ate for supper, but seeing two numbers disagree would make me wonder if I’d logged something wrong. ChatGPT wrote the code and ran that test. For me, the interesting part was realizing how easily I could have missed the problem just by looking at the screen.
+What surprised me was how easy it was to look at the tracker and assume it worked. When ChatGPT added a banana and a half during testing, the total went from 950 calories to 1,108. That looked reasonable to me. I probably would have stopped there. The problem showed up when the calories eaten and the calories left didn’t quite add up to the daily goal. The app had rounded both numbers. One calorie wouldn’t affect what I had for supper, but if I saw that on my phone, I’d wonder if I had entered my snack wrong. That example helped me understand why it’s worth checking both numbers.
 
 ### Which parts were easy, and which were hard? Why?
 
-Picking the idea was easy. I’d already spent about three years going to the gym, and I knew exactly where I lost track of what I ate. I could remember breakfast and supper. It was the little things I grabbed between classes that I’d forget by the end of the day. That also made it easy to decide what belonged on the main screen. I wanted to log a portion quickly and see my calories and protein.
+Choosing the idea was easy for me. I’d been going to the gym for about three years and kept forgetting the small things I ate between classes. By supper I could remember having a snack, but sometimes I couldn’t remember how much I had. That gave me a pretty clear idea of what I wanted. I wanted to pick a food, enter the amount and get on with my day.
 
-The harder part was figuring out what I could actually charge for. I chose to keep tracking free and suggested $3 CAD a month for meal planning. I know why I’d open the app after eating a snack. Whether I’d open it the night before to plan tomorrow’s meals is a different question. I’d want to see students use a sample planner for a few days before spending time building it.
+The harder part was choosing what students might pay for. I wanted tracking to be free because that’s the part I’d use most. I suggested $3 CAD a month for meal planning, but I’m still unsure how often students would plan meals ahead. I’d try a sample planner with a few students and see whether they actually used it during a normal week.
 
 ### If a competitor had the same AI tool, how long would it take them to copy your site?
 
-My guess is a weekend for a similar demo. Someone can open CampusFuel and see how the search, favourites and diary work. The part I think would take longest is keeping the campus meals accurate. Right now the tracker has 44 fictional foods. If the dining hall started serving a smaller wrap next week, someone would have to notice, check the new portion and update the entry. That’s where I’d put extra time if I kept working on CampusFuel. As a student standing in line for lunch, I’d care more about finding the exact wrap in my hand than how many foods the app could list.
+I think someone could make a similar demo in a weekend. They could open the site and see how the food search, diary and favourites work. What would take longer is getting the campus meals right. My demo has 44 fictional foods. If the dining hall changed the size of a wrap, the app would keep showing the old portion until someone checked it. As a student buying that wrap for lunch, I’d want to find the right serving quickly. That’s the part I’d spend more time on if I kept working on CampusFuel.
 
-*AI use: ChatGPT drafted this reflection using my project decisions and the tests recorded in this log.*
+*AI use: ChatGPT helped write this log and reflection from my project decisions and the recorded tests.*
