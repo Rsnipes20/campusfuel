@@ -88,12 +88,20 @@ These are relative estimates, not vendor quotes. No paid features or cloud servi
 | Nov 12 | Normal action messages overwrote failed-save warnings | Inspected save and announce call order; reproduced with blocked storage in DOM test | Persistent warning separate from temporary action status |
 | Nov 12 | Invalid favourite IDs could be accepted from saved storage | Loaded malformed saved state in DOM test | Validate favourite IDs and uniqueness, with visible fallback notice |
 
-## Reflection (fill in at the end)
+## Reflection
 
-Write about 300–500 words total in your own words after using the tracker. These are the original template questions, not completed reflection answers.
+### What surprised you most about building software with AI?
 
-1. What surprised you most about building software with AI?
-2. Which parts were easy, and which were hard? Why do you think that is?
-3. If a competitor had the same AI tool, how long would it take them to copy your site?
+The one-calorie bug surprised me. When ChatGPT tested the tracker, adding a banana and a half took the daily total from 950 calories to 1,108. If I saw that on my phone, I’d probably move on because the number went up like I expected. What I wouldn’t have thought to check was whether the calories I’d eaten and the calories I had left still added up to my daily target. The app rounded each number separately, so sometimes they were off by one. One calorie wouldn’t change what I ate for supper, but seeing two numbers disagree would make me wonder if I’d logged something wrong. ChatGPT wrote the code and ran that test. For me, the interesting part was realizing how easily I could have missed the problem just by looking at the screen.
 
-Use a real example from the log and distinguish what you personally did from what the assistant did. Connect your experience to the business case: copying the interface versus developing reliable data or trust. Do not claim the assistant's checks were your own tests.
+### Which parts were easy, and which were hard? Why?
+
+Picking the idea was easy. I’d already spent about three years going to the gym, and I knew exactly where I lost track of what I ate. I could remember breakfast and supper. It was the little things I grabbed between classes that I’d forget by the end of the day. That also made it easy to decide what belonged on the main screen. I wanted to log a portion quickly and see my calories and protein.
+
+The harder part was figuring out what I could actually charge for. I chose to keep tracking free and suggested $3 CAD a month for meal planning. I know why I’d open the app after eating a snack. Whether I’d open it the night before to plan tomorrow’s meals is a different question. I’d want to see students use a sample planner for a few days before spending time building it.
+
+### If a competitor had the same AI tool, how long would it take them to copy your site?
+
+My guess is a weekend for a similar demo. Someone can open CampusFuel and see how the search, favourites and diary work. The part I think would take longest is keeping the campus meals accurate. Right now the tracker has 44 fictional foods. If the dining hall started serving a smaller wrap next week, someone would have to notice, check the new portion and update the entry. That’s where I’d put extra time if I kept working on CampusFuel. As a student standing in line for lunch, I’d care more about finding the exact wrap in my hand than how many foods the app could list.
+
+*AI use: ChatGPT drafted this reflection using my project decisions and the tests recorded in this log.*
