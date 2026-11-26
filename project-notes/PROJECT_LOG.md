@@ -2,7 +2,7 @@
 
 Student / driver: Ryder Campbell
 
-Startup name: CampusFuel (working name)
+Startup name: CampusFuel 
 Live site: https://rsnipes20.github.io/campusfuel/
 Repository: https://github.com/Rsnipes20/campusfuel
 
