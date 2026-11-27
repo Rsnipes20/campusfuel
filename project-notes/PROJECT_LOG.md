@@ -39,7 +39,15 @@ My request was “i want you to revise and go over it, make any updates necessar
 
 One problem was easy to miss. If the browser couldn’t save a meal, a regular message quickly covered up the warning. Someone could close the page thinking their lunch was saved. The warning now stays on screen. The buttons for adding, saving and removing foods were also made bigger for small screens.
 
-The 21 automated checks covered features like saving meals, filtering foods and exporting the diary to CSV. The changes were committed under “Review rubric requirements and improve demo storage reliability”. I still haven’t checked the layout on a physical phone.
+The 21 automated checks covered features like saving meals, filtering foods and exporting the diary to CSV. The changes were committed as `28a11f7`, “Review rubric requirements and improve demo storage reliability”. I still haven’t checked the layout on a physical phone.
+
+## Session — November 27, 2026 — final check of the live site
+
+I asked ChatGPT to review the project against the assignment guide and grading rubric. ChatGPT tested the published site in a desktop browser. Searching for banana under Fruit and adding 1.5 servings brought the sample total from 950 to 1,108 kcal. The entry was still there after a refresh. Removing it took the total back to 950. The Progress page showed seven days, and changing the example to Week 12 on the Why it matters page showed 84 days of history, 18 favourites and eight repeat meal routines.
+
+### AI help on the project
+
+I chose the calorie-tracking problem, the student audience and the proposed $3 CAD monthly price for meal planning. ChatGPT helped build and deploy the prototype, ran the checks described above and helped draft and edit project notes.
 
 ## Things that broke
 
@@ -68,7 +76,7 @@ These are rough estimates. The demo runs in the browser and has no paid features
 
 ### What surprised you most about building software with AI?
 
-The thing that surprised me was how easily I could take a look at the tracker and think that it was working. One test showed that a banana and a half added 950 calories to 1,108 calories. To me it seemed to be a good estimate. I'd have been there. The issue arose because of the difference in the number of calories consumed and the number of calories remaining to be consumed per day. The app had rounded the two numbers. If I saw that on my phone, I would wonder if I had entered my snack, but one calorie wouldn't affect what I had for supper. That example gave me an idea of why it's a good idea to test both numbers.
+The thing that surprised me was how easily I could take a look at the tracker and think that it was working. One test showed that adding a banana and a half brought the total from 950 to 1,108 calories. To me it seemed to be a good estimate. I'd have been there. The issue arose because of the difference in the number of calories consumed and the number of calories remaining to be consumed per day. The app had rounded the two numbers. If I saw that on my phone, I would wonder if I had entered my snack, but one calorie wouldn't affect what I had for supper. That example gave me an idea of why it's a good idea to test both numbers.
 
 ### Which parts were easy, and which were hard? Why?
 
